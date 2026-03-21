@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bulk Phishing Scraper</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-animation"></div>
+    <div class="container">
+        <header>
+            <h1><span class="highlight">Phishing</span> Link Scraper</h1>
+            <p>Assemble raw suspicious URLs natively from Telegram & Reddit</p>
+        </header>
+
+        <main>
+            <section class="glass-panel search-section">
+                <h2>Crawl Live Threats</h2>
+                <p style="color: var(--text-secondary); margin-bottom: 2rem;">Initiate a mass crawl across fraud-oriented subreddits and Telegram platforms. The threat-scoring components have been deactivated to prioritize extracting large bulks of malicious intel endpoints at once.</p>
+                
+                <div style="display: flex; gap: 1rem; margin-bottom: 2rem; justify-content: center;">
+                    <input type="text" id="manualUrl" placeholder="Optional: Add a manual URL to the crawl list" style="width: 60%; background: rgba(0,0,0,0.2); border: 1px solid var(--glass-border); color: white; padding: 1rem 1.5rem; border-radius: 12px; font-size: 1rem; transition: all 0.3s ease;" onfocus="this.style.borderColor='#ff2a5f'" onblur="this.style.borderColor='rgba(255, 255, 255, 0.08)'" />
+                </div>
+                <button id="scrapeBtn" style="padding: 1.2rem 3rem; font-size: 1.1rem;">Scrape 100+ Links</button>
+            </section>
+
+            <div id="loader" class="hidden">
+                <div class="spinner"></div>
+                <p>Crawling sources & compiling URLs... this may take a moment</p>
+            </div>
+
+            <section id="resultSection" class="hidden glass-panel result-panel">
+                <div class="report-header" style="border-bottom:none; margin-bottom: 1rem;">
+                    <h2>Found <span id="linkCount" class="highlight">0</span> Suspicious Links</h2>
+                    <button id="copyBtn" class="secondary-btn">Copy All text</button>
+                </div>
+                
+                <div class="link-list-container">
+                    <ul id="linkList" class="link-list">
+                    </ul>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
